@@ -40,8 +40,27 @@ design$C <- (design$DEX - 1.25) / 0.75     #creating column `C` in `design`; it'
 
 print(design) 
 
+
 # Extract the factorial points (should be 8)
 
 factorial <- design[design$A != 0, ] #creates 'factorial', comprising of elements from the rows of column A in `design` that are NOT equal to zero; we should get 8 rows
+
+
+# Fit the full factorial regression model
+# - lm(): linear model; it estimates the linear regression coefficients using least squares.
+# - ~ : separates the dependent variable (Viscosity) from the independent variables (HA, ALG, DEX; here we are using their coded equivalents A, B, and C).
+# - 'A * B * C':  instructs R to include all main effects and interaction terms; it's basically A + B + C + A:B + A:C + B:C + A:B:C, whereby : indicates an interaction.
+# - 'data = factorial' : specifies the data frame from which the variables are obtained.
+# - 'coef(model)' :  extracts the calculated regression coefficients from 'model'. 
+
+model <- lm(                            # create `model` from application of lm (linear model) 
+  Viscosity ~ A * B * C,                # using `Viscosity` as the dependent variable and all main effects between the three A,B,C independent (coded) variables
+  data = factorial                      # with data for the above obtained from within 'factorial'.
+)
+
+#print(model)                           # displays the model formula and the calculated regression coefficients.
+print(coef(model))                      # displays only the numerical regression coefficients, with their corresponding names.
+
+
 
 
