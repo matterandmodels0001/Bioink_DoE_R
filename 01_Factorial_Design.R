@@ -72,6 +72,6 @@ print(design)
 
 write.csv(
   design,
-  "factorial_design.csv",
-  row.names = FALSE            # FALSE here means that the row data labels will not be exported. 
+  "factorial_design.csv",      # 'design' being exported as 'factorial_design.csv', with
+  row.names = FALSE            # FALSE here meaning that the row data labels will not be exported. 
 )
