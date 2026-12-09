@@ -56,6 +56,11 @@ design <- cbind(                       # column bind (cbind) combines data frame
   Sample = seq_len(nrow(design)),      # here, a new column, 'Sample' is created with the numbers 1  - 9, and to this column the data frame 'design' is attached
   design                               # giving us the new dataframe 'design'
 )
+# Bsically, another column, labelled `Sample`, was added to the front of `design` with the numbers 1 - 9 in it. 
+# NOTE: row names has also been re-arranged to be 1-9 (not a necessary step, but done nonetheless). These numbers are data labels, and not usuable data,
+# hence the need to create a new column with the number of samples. 
+
+
 
 
 # Display the experimental design
@@ -68,5 +73,5 @@ print(design)
 write.csv(
   design,
   "factorial_design.csv",
-  row.names = FALSE
+  row.names = FALSE            # FALSE here means that the row data labels will not be exported. 
 )
