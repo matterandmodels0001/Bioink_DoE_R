@@ -23,3 +23,22 @@ design$Viscosity <- c(         # design$Viscosity allows acess to the column `Vi
   4.875,
   3.108
 )
+
+# Convert concentrations into coded factor levels.
+# Here we are replacing the actual numerical values of the factor levels with dimensionless, standardised values:
+#- −1 represents the lower concentration,
+#- 0 represents the centre concentration,
+#- +1 represents the upper concentration.
+
+design$A <- (design$HA - 1.25) / 0.75      #creating column `A` in `design`; it's elements will be: (column HA  of `design` - 1.25 (centrepoint)) / 0.75; coded level -1 (actual lower limit)
+design$B <- (design$ALG - 2.75) / 2.25     #creating column `B` in `design`; it's elements will be: (column ALG of `design` - 2.75 (centrepoint)) / 0.75; coded level 0  (actual centre)
+design$C <- (design$DEX - 1.25) / 0.75     #creating column `C` in `design`; it's elements will be: (column DEX of `design` - 1.25 (centrepoint)) / 0.75; coded level +1 (actual upper limit)
+
+# HA and ALG have different concentration ranges (1.5% and 4.5%, respectively).
+# Coding is, essentially, a linear rescaling of the independent variables (not a modification of the experimental data):
+# It puts all three factors on the same numerical scale, allowing for direct comparison of their effects across their respective experimental ranges. 
+
+print(design) 
+
+
+
