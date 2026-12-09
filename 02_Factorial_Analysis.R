@@ -24,6 +24,9 @@ design$Viscosity <- c(         # design$Viscosity allows acess to the column `Vi
   3.108
 )
 
+
+
+
 # Convert concentrations into coded factor levels.
 # Here we are replacing the actual numerical values of the factor levels with dimensionless, standardised values:
 #- −1 represents the lower concentration,
@@ -41,9 +44,15 @@ design$C <- (design$DEX - 1.25) / 0.75     #creating column `C` in `design`; it'
 print(design) 
 
 
+
+
 # Extract the factorial points (should be 8)
 
 factorial <- design[design$A != 0, ] #creates 'factorial', comprising of elements from the rows of column A in `design` that are NOT equal to zero; we should get 8 rows
+
+
+
+
 
 
 # Fit the full factorial regression model
@@ -64,6 +73,8 @@ print(coef(model))                      # displays only the numerical regression
 
 
 
+
+
 # Calculate factorial effects
 # NOTE: In a two-level factorial design using coded levels of −1 and +1, the factorial effect is twice the corresponding regression coefficient: Ei = 2βi
 # This is because the difference between the upper and lower coded levels is:  (+1) - (-1) = 2.
@@ -77,3 +88,25 @@ print(effects)
 
 
 
+
+# Pareto Chart of factorial effects: 
+# Calculate absolute factorial effects and sort in descending order
+# - `abs(effects)` calculates the absolute value of each factorial effect. We are only interested in the magnitude (not the direction (increase/decrease)) of the viscosity value
+# - 'sort()' sorts the elements of the vector.
+# - 'decreasing = TRUE' sorts from largest to smallest.
+
+ranked_effects <- sort(abs(effects), decreasing = TRUE) #new vector 'ranked_effects' derived from the absolute values of vector `effects`, sorted in order of highest to lowest value
+
+
+
+# Generation of Pareto chart
+
+barplot(                                           # create a bar plot,
+  ranked_effects,                                  # with data from `ranked_effects`; use `rev(ranked_effects)` to reverse the order of the vector, if you prefer. 
+  horiz = TRUE,                                    # include horizontal bars
+  las = 1,                                         # display labels of axes (las) horizontally (1)
+  col = "steelblue",                               # defines the bar colour
+  main = "Pareto Chart of Factorial Effects",      # defines chart title
+  xlab = "Absolute Effect (Pa.s)"                  # defines the x axis label
+)
+# NOTE: the above is a Pareto chart of absolute effects, not standardised effects as seen in Figure 2 of relevant paper. 
