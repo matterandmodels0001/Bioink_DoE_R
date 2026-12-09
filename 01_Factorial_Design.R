@@ -44,7 +44,7 @@ run_order <- c(4, 8, 3, 2, 5, 1, 9, 7, 6)   # create a vector called `run_order`
 
 design <- design[run_order, ]              # the dataframe `design` is redefined with rows in the sequence stated in run_order, and columns remaining as is
 
-rownames(design) <- NULL
+rownames(design) <- NULL                   # row names are in the sequence set by run_order; the command here resets the row names to begin at 1 and increase sequentially
 
 
 # Assign sample numbers
