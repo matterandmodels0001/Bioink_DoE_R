@@ -64,3 +64,16 @@ print(coef(model))                      # displays only the numerical regression
 
 
 
+# Calculate factorial effects
+# NOTE: In a two-level factorial design using coded levels of −1 and +1, the factorial effect is twice the corresponding regression coefficient: Ei = 2βi
+# This is because the difference between the upper and lower coded levels is:  (+1) - (-1) = 2.
+
+effects <- 2 * coef(model)[-1]          #`coef(model)` extracts all eight regression coefficients; [-1] excludes the first element of the vector (intercept β0) 
+                                        # the exracted vector has all its elements multiplied by two, and this new vector is named `effects`.
+print(effects)
+
+# NOTE: The intercept is excluded because it represents the mean response across the eight factorial points, rather than the effect of a factor or interaction.
+# NOTE: These are the effects we will subsequently use to construct the Pareto chart.
+
+
+
