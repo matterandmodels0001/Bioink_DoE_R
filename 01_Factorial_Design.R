@@ -40,9 +40,9 @@ design <- rbind(design, centrepoint) #row bind (rbind) combines data frames or m
 
 # Reproduce the published experimental running order
 
-run_order <- c(4, 8, 3, 2, 5, 1, 9, 7, 6)
+run_order <- c(4, 8, 3, 2, 5, 1, 9, 7, 6)   # create a vector called `run_order` with the experimental running order 
 
-design <- design[run_order, ]
+design <- design[run_order, ]              #
 
 rownames(design) <- NULL
 
