@@ -27,16 +27,16 @@ design <- expand.grid(           # expand.grid generates every possible combinat
 # Calculate the centre point
 
 centrepoint <- data.frame(     # data.frame() creates a two-dimensional tabular data structure (consisting of rows and named columns), 
-  HA  = mean(HA_limits),       # by finding the mean of the elements of each included vector separately. 
-  ALG = mean(ALG_limits),      # Here the column names are HA, ALG, DEX for the resulting dataframe 'centrepoint'; 
-  DEX = mean(DEX_limits)       # the data used is from the pre-defined three lower-upper limits vectors
+  HA  = mean(HA_limits),       # that consist of each mean of the elements of each of the included vectors. 
+  ALG = mean(ALG_limits),      # Here the column names are HA, ALG, DEX for the resulting dataframe 'centrepoint'; we need the same column names as for `design` or else we can't bind the two
+  DEX = mean(DEX_limits)       # the data used to create the means comes from the pre-defined three lower-upper limits vectors. A single row vector is produced.
 )
 
 
 # Add the centre point to the factorial design
 
-design <- rbind(design, centrepoint)
-
+design <- rbind(design, centrepoint) #row bind (rbind) combines data frames or matrices vertically by appending rows. We are appending `centrepoint` to `design`.
+                                     # NOTE: the two dataframes need to have the same column names, or else rbind will not work. 
 
 # Reproduce the published experimental running order
 
