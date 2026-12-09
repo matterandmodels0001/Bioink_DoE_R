@@ -48,7 +48,7 @@ rownames(design) <- NULL                   # the above comamd now gives row name
 
 
 # Assign sample numbers
-# nrow(vectorA): returns the number of rows in the vector `vectorA`, e.g. X rows; In this case, `design` has 9 rows
+# nrow(dataframeA): returns the number of rows in `dataframeA`, e.g. X rows; In this case, `design` has 9 rows
 # seq_len(X) generates a vector containing the integers 1 to X
 # Sample = names the newly-created column vector as 'Sample'
 
@@ -56,9 +56,9 @@ design <- cbind(                       # column bind (cbind) combines data frame
   Sample = seq_len(nrow(design)),      # here, a new column, 'Sample' is created with the numbers 1  - 9, and to this column the data frame 'design' is attached
   design                               # giving us the new dataframe 'design'
 )
-# Bsically, another column, labelled `Sample`, was added to the front of `design` with the numbers 1 - 9 in it. 
-# NOTE: row names has also been re-arranged to be 1-9 (not a necessary step, but done nonetheless). These numbers are data labels, and not usuable data,
-# hence the need to create a new column with the number of samples. 
+# Basically, another column, labelled `Sample`, was added to the front of `design` with the numbers 1 - 9 in it. 
+# NOTE: row names have also been re-arranged to be 1-9 (not a necessary step, but done nonetheless). These numbers are data labels, and not usable data,
+# hence the need to create a new column containing the individual sample numbers.  
 
 
 
