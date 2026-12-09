@@ -8,4 +8,4 @@
 
 # Import the experimental design
 
-design <- read.csv("Factorial_Design.csv")
+design <- read.csv("factorial_design.csv") #open `factorial_design.csv' as a dataframe named `design'
