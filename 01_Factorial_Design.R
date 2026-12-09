@@ -48,10 +48,13 @@ rownames(design) <- NULL                   # the above comamd now gives row name
 
 
 # Assign sample numbers
+# nrow(vectorA): returns the number of rows in the vector `vectorA`, e.g. X rows; In this case, `design` has 9 rows
+# seq_len(X) generates a vector containing the integers 1 to X
+# Sample = names the newly-created column vector as 'Sample'
 
-design <- cbind(
-  Sample = seq_len(nrow(design)),
-  design
+design <- cbind(                       # column bind (cbind) combines data frames or matrices horizontally by appending columns.
+  Sample = seq_len(nrow(design)),      # here, a new column, 'Sample' is created with the numbers 1  - 9, and to this column the data frame 'design' is attached
+  design                               # giving us the new dataframe 'design'
 )
 
 
