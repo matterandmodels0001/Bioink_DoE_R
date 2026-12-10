@@ -100,10 +100,10 @@ rownames(mixture) <- NULL              # rownames of the updated dataframe `mixt
 
 # Assign sample numbers
 
-mixture <- cbind(                        
-  Sample = seq_len(nrow(mixture)),
-  mixture
+mixture <- cbind(                      # we will column bind (cbind) the column 'Sample' to the front of 'mixture',                
+  Sample = seq_len(nrow(mixture)),     # 'Sample' will contain sequential numbers, starting from 1 up to the amount equalt ot the number of rows (nrow) of `mixture'
+  mixture                              # In other words, `Sample` will contain the numbers 1 - 35 in order
 )
 
-print(mixture)
+print(mixture)                           # displays updated `mixture` dataframe
 
