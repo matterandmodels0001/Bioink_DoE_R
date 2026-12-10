@@ -8,6 +8,7 @@
 
 # Import the mixture experimental design
 
-mixture <- read.csv("mixture_design.csv")  #imports `mixture_design.csv` created in 03_
+mixture <- read.csv("mixture_design.csv")  #imports `mixture_design.csv` created in 03_Mixture_Design; Includes 35 formulations/combinations of DMEM, HA, ALG, and DEX. 
 
-print(mixture)
+print(mixture)         # displays the dataframe 'mixture'
+
