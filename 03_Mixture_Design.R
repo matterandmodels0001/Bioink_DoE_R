@@ -71,3 +71,12 @@ print(nrow(mixture))                  # prints the number of rows in 'mixure' (s
 
 
 
+
+# INRODUCE DMEM AS THE 4th COMPONENT
+# Since he total composition must equal 100%, the DMEM content is easiy calculated as: DMEM = 100 - (HA + ALG + DEX)
+
+mixture$DMEM <- 100 - rowSums(mixture) # `mixture$DMEM` selects the DMEM column of the dataframe 'mixture'; as it doesn't exist, the command creates the column at the end of the dataframe
+                                       # `100 - rowSums(mixture)' is the data in the column DMEM, and for each row it is equal to 100 - the sum of all numerical elements in that row
+print(mixture)                         # displays `mixture`, which should now include the DMEM percentage in each formunation / ombination
+
+
