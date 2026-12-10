@@ -28,9 +28,26 @@ mixture <- expand.grid(          # expand.grid generates every possible combinat
 # - 1 overall centre point
 print(mixture)                   # displays the 'mixture' dataframe
 
-#NOTE: the original 'mixture' data used in the paper included 35 formulations (see Supplementary Info of ....)
+#NOTE: the original 'mixture' data used in the paper included 35 formulations (see Supplementary Info of DOI: 10.1007/s10853-025-11076-1)
 # As such, we will generate 8 additional points to match the formulation numbers of the paper. 
 # These points lie halfway between each vertex and the overall centre point. 
 # For each factor, we calculate 2 intermediate concentrations: 
+
+# Calculate intermediate concentration levels
+
+HA_interior <- c(
+  mean(HA_levels[1:2]),
+  mean(HA_levels[2:3])
+)
+
+ALG_interior <- c(
+  mean(ALG_levels[1:2]),
+  mean(ALG_levels[2:3])
+)
+
+DEX_interior <- c(
+  mean(DEX_levels[1:2]),
+  mean(DEX_levels[2:3])
+)
 
 
