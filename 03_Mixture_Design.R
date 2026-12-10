@@ -20,5 +20,17 @@ mixture <- expand.grid(          # expand.grid generates every possible combinat
   ALG = ALG_levels,
   DEX = DEX_levels
 )
-
+#NOTE: 3 levels for three factors: N = 3^3 = 27 data points created from expand grid.
+# These include:
+# - 8 vertices (corner points)
+# - 12 edge midpoints
+# - 6 face points
+# - 1 overall centre point
 print(mixture)                   # displays the 'mixture' dataframe
+
+#NOTE: the original 'mixture' data used in the paper included 35 formulations (see Supplementary Info of ....)
+# As such, we will generate 8 additional points to match the formulation numbers of the paper. 
+# These points lie halfway between each vertex and the overall centre point. 
+# For each factor, we calculate 2 intermediate concentrations: 
+
+
