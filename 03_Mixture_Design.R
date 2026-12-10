@@ -100,10 +100,23 @@ rownames(mixture) <- NULL              # rownames of the updated dataframe `mixt
 
 # Assign sample numbers
 
-mixture <- cbind(                      # we will column bind (cbind) the column 'Sample' to the front of 'mixture',                
-  Sample = seq_len(nrow(mixture)),     # 'Sample' will contain sequential numbers, starting from 1 up to the amount equalt ot the number of rows (nrow) of `mixture'
+mixture <- cbind(                      # we will column bind (cbind) the column 'SampleNo' to the front of 'mixture',                
+  SampleNo = seq_len(nrow(mixture)),     # 'SampleNo' will contain sequential numbers, starting from 1 up to the amount equalt ot the number of rows (nrow) of `mixture'
   mixture                              # In other words, `Sample` will contain the numbers 1 - 35 in order
 )
 
-print(mixture)                           # displays updated `mixture` dataframe
+print(mixture)                         # displays updated `mixture` dataframe
+
+
+# VERIFICATION
+# Before continuing, verify all 35 formulations/compositions with the additional DMEM are equal to 100%
+
+percentagetotal <- rowSums(mixture[, c("HA", "ALG", "DEX", "DMEM")])  #'percentagetotal' is a new dataframe, and it is the result of the sum of each row in 'mixture'.
+                                                                      # NOTE that we selected (using the column names) which columns are to be added up; e.g., the column
+                                                                      # `SampleNo` is not included.  
+print(total)                                                          # display `total`; it should onyly include 100 for all 35 formulations
+all(total == 100)                                                     # `all()` checks to see if the stament in the brackets is TRUE or FALSE. Here we are checking to see
+                                                                      # how all the elements of `total` compare to 100. If all are eqaul to 100, `all()` will return "TRUE".
+
+
 
