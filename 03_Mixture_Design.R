@@ -15,8 +15,8 @@ DEX_levels <- c(0.5, 1.25, 2.0)  # Dextran 40 lower-centre-upper limits
 
 # Generate the initial mixture design
 
-mixture <- expand.grid(
-  HA  = HA_levels,
+mixture <- expand.grid(          # expand.grid generates every possible combination of the pre-defined three vectors 
+  HA  = HA_levels,               # HA, ALG, DEX: column names of the resulting 'mixture' dataframe
   ALG = ALG_levels,
   DEX = DEX_levels
 )
