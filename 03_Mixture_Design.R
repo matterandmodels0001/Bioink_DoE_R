@@ -120,3 +120,11 @@ all(total == 100)                                                     # `all()` 
 
 
 
+
+# Export the 'mixture' experimental design as 'mixture_design.csv', without including the row names. 
+
+write.csv(
+  mixture,
+  "mixture_design.csv",
+  row.names = FALSE
+)
