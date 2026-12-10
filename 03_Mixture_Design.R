@@ -8,9 +8,10 @@
 
 # Define lower, centre and upper concentration levels
 
-HA_levels  <- c(0.5, 1.25, 2.0)
-ALG_levels <- c(0.5, 2.75, 5.0)
-DEX_levels <- c(0.5, 1.25, 2.0)
+HA_levels  <- c(0.5, 1.25, 2.0)  # Hyaluronic acid lower-centre-upper limits
+ALG_levels <- c(0.5, 2.75, 5.0)  # Alginate lower-entre-upper limits
+DEX_levels <- c(0.5, 1.25, 2.0)  # Dextran 40 lower-centre-upper limits
+
 
 # Generate the initial mixture design
 
