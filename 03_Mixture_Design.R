@@ -50,14 +50,24 @@ DEX_interior <- c(
   mean(DEX_levels[2:3])
 )
 
-# Generate the eight additional interior points
-# From the above 3 vectors (each containing 2 elements) we will obtain the 8 additional interior points for our 'mixure' data:
+# Generate the eight additional interior formulations
+# From the above 3 vectors (each containing 2 elements) we will obtain the 8 additional interior formulations for our 'mixure' data:
 
-interior <- expand.grid(           # creating 'interior' from `expand.grid`, which generates every possible combination of the three included vectors 
-  HA  = HA_interior,               # 
-  ALG = ALG_interior,
+interior <- expand.grid(           # creating 'interior' dataframe from `expand.grid`, which generates every possible combination of the three included vectors 
+  HA  = HA_interior,               # NOTE: 2 elements in each of the 3 vectors will give 2^3 = 8 combinations
+  ALG = ALG_interior,              # HA, ALG, DEX: column names of the resulting 'interior' dataframe
   DEX = DEX_interior
 )
+
+# Add 'interior' elements to 'mixture' dataframe
+# We will append to the initial 'mixtute' data the newly-calculated `interior` points
+
+mixture <- rbind(mixture, interior)   # row bind (rbind): the data from `interior` will be added as extra rows to the dataframe `mixture`;
+                                      # NOTE: the same column names were used in `mixture` and `interior`, to allow for the rbind to proceed. 
+
+print(mixture)                        # displays the dataframe 'mixture'
+print(nrow(mixture))                  # prints the number of rows in 'mixure' (should now be 35)
+                                      # NOTE: each row represents a formulation 
 
 
 
