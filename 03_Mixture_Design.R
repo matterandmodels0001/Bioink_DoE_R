@@ -21,4 +21,4 @@ mixture <- expand.grid(          # expand.grid generates every possible combinat
   DEX = DEX_levels
 )
 
-print(mixture)
+print(mixture)                   # displays the 'mixture' dataframe
