@@ -36,10 +36,10 @@ print(mixture)                   # displays the 'mixture' dataframe
 # Calculate intermediate concentration levels
 
 HA_interior <- c(
-  mean(HA_levels[1:2]),
-  mean(HA_levels[2:3])
+  mean(HA_levels[1:2]),        # calculates the mean of the 1st to 2nd elements of the vector HA_levels
+  mean(HA_levels[2:3])         # calculates the mean of the 2nd to 3rd elements of the vector HA_levels
 )
-
+# Likewise for the vectors ALG_levels and DEC_levels: 
 ALG_interior <- c(
   mean(ALG_levels[1:2]),
   mean(ALG_levels[2:3])
@@ -49,5 +49,6 @@ DEX_interior <- c(
   mean(DEX_levels[1:2]),
   mean(DEX_levels[2:3])
 )
+
 
 
