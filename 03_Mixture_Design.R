@@ -80,3 +80,30 @@ mixture$DMEM <- 100 - rowSums(mixture) # `mixture$DMEM` selects the DMEM column 
 print(mixture)                         # displays `mixture`, which should now include the DMEM percentage in each formunation / ombination
 
 
+
+# Reproduce the published experimental running order
+# the rows in `mixture` are re-arranged in the following sequence, to match that of the experimental data in the paper
+
+run_order <- c(                         # create a vector called `run_order` with the 35 elements seen here.
+  19, 21, 24, 13, 32, 22, 34,
+  15, 18, 12, 8, 28, 20, 35,
+  23, 30, 2, 7, 1, 9, 17,
+  26, 25, 11, 29, 16, 14, 31,
+  3, 4, 27, 6, 33, 5, 10
+)
+
+mixture <- mixture[run_order, ]        #`mixture[run_order, ]` means `run_order` is inserted as the first column of `mixture`; 
+
+rownames(mixture) <- NULL              # rownames of the updated dataframe `mixture` are deleted (NULL command)
+
+
+
+# Assign sample numbers
+
+mixture <- cbind(                        
+  Sample = seq_len(nrow(mixture)),
+  mixture
+)
+
+print(mixture)
+
