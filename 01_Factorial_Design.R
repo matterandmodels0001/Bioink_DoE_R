@@ -12,7 +12,7 @@
 
 HA_limits  <- c(0.5, 2.0)      # Hyaluronic acid lower-upper limits
 ALG_limits <- c(0.5, 5.0)      # Alginate lower-upper limits
-DEX_limits <- c(0.5, 2.0)      # Dextran lower-upper limits
+DEX_limits <- c(0.5, 2.0)      # Dextran 40 lower-upper limits
 
 
 # Generate the full factorial design (2^3; two levels, 3 factors)
