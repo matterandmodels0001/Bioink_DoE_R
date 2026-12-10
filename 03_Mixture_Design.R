@@ -35,11 +35,11 @@ print(mixture)                   # displays the 'mixture' dataframe
 
 # Calculate intermediate concentration levels
 
-HA_interior <- c(
+HA_interior <- c(              #the vector HA_interior will contain the two following elements:
   mean(HA_levels[1:2]),        # calculates the mean of the 1st to 2nd elements of the vector HA_levels
   mean(HA_levels[2:3])         # calculates the mean of the 2nd to 3rd elements of the vector HA_levels
 )
-# Likewise for the vectors ALG_levels and DEC_levels: 
+# Likewise for ALG_interior and DEX_interior: 
 ALG_interior <- c(
   mean(ALG_levels[1:2]),
   mean(ALG_levels[2:3])
@@ -48,6 +48,15 @@ ALG_interior <- c(
 DEX_interior <- c(
   mean(DEX_levels[1:2]),
   mean(DEX_levels[2:3])
+)
+
+# Generate the eight additional interior points
+# From the above 3 vectors (each containing 2 elements) we will obtain the 8 additional interior points for our 'mixure' data:
+
+interior <- expand.grid(           # creating 'interior' from 
+  HA  = HA_interior,
+  ALG = ALG_interior,
+  DEX = DEX_interior
 )
 
 
