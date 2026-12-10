@@ -9,7 +9,7 @@
 # Define lower, centre and upper concentration levels
 
 HA_levels  <- c(0.5, 1.25, 2.0)  # Hyaluronic acid lower-centre-upper limits
-ALG_levels <- c(0.5, 2.75, 5.0)  # Alginate lower-entre-upper limits
+ALG_levels <- c(0.5, 2.75, 5.0)  # Alginate lower-centre-upper limits
 DEX_levels <- c(0.5, 1.25, 2.0)  # Dextran 40 lower-centre-upper limits
 
 
@@ -24,7 +24,7 @@ mixture <- expand.grid(          # expand.grid generates every possible combinat
 # These include:
 # - 8 vertices (corner points)
 # - 12 edge midpoints
-# - 6 face points
+# - 6 face center points
 # - 1 overall centre point
 print(mixture)                   # displays the 'mixture' dataframe
 
@@ -51,7 +51,7 @@ DEX_interior <- c(
 )
 
 # Generate the eight additional interior formulations
-# From the above 3 vectors (each containing 2 elements) we will obtain the 8 additional interior formulations for our 'mixure' data:
+# From the above 3 vectors (each containing 2 elements) we will obtain the 8 additional interior formulations for our 'mixture' data:
 
 interior <- expand.grid(           # creating 'interior' dataframe from `expand.grid`, which generates every possible combination of the three included vectors 
   HA  = HA_interior,               # NOTE: 2 elements in each of the 3 vectors will give 2^3 = 8 combinations
@@ -60,24 +60,24 @@ interior <- expand.grid(           # creating 'interior' dataframe from `expand.
 )
 
 # Add 'interior' elements to 'mixture' dataframe
-# We will append to the initial 'mixtute' data the newly-calculated `interior` points
+# We will append to the initial 'mixture' data the newly-calculated `interior` points
 
 mixture <- rbind(mixture, interior)   # row bind (rbind): the data from `interior` will be added as extra rows to the dataframe `mixture`;
                                       # NOTE: the same column names were used in `mixture` and `interior`, to allow for the rbind to proceed. 
 
 print(mixture)                        # displays the dataframe 'mixture'
-print(nrow(mixture))                  # prints the number of rows in 'mixure' (should now be 35)
+print(nrow(mixture))                  # prints the number of rows in 'mixture' (should now be 35)
                                       # NOTE: each row represents a formulation 
 
 
 
 
-# INRODUCE DMEM AS THE 4th COMPONENT
-# Since he total composition must equal 100%, the DMEM content is easiy calculated as: DMEM = 100 - (HA + ALG + DEX)
+# INTRODUCE DMEM AS THE 4th COMPONENT
+# Since the total composition must equal 100%, the DMEM content is easily calculated as: DMEM = 100 - (HA + ALG + DEX)
 
 mixture$DMEM <- 100 - rowSums(mixture) # `mixture$DMEM` selects the DMEM column of the dataframe 'mixture'; as it doesn't exist, the command creates the column at the end of the dataframe
                                        # `100 - rowSums(mixture)' is the data in the column DMEM, and for each row it is equal to 100 - the sum of all numerical elements in that row
-print(mixture)                         # displays `mixture`, which should now include the DMEM percentage in each formunation / ombination
+print(mixture)                         # displays `mixture`, which should now include the DMEM percentage in each formunation / combination
 
 
 
@@ -92,17 +92,17 @@ run_order <- c(                         # create a vector called `run_order` wit
   3, 4, 27, 6, 33, 5, 10
 )
 
-mixture <- mixture[run_order, ]        #`mixture[run_order, ]` means `run_order` is inserted as the first column of `mixture`; 
+mixture <- mixture[run_order, ]        #`mixture[run_order, ]` # rearranges the rows of 'mixture' according to the sequence specified in 'run_order', retaining all columns.
 
-rownames(mixture) <- NULL              # rownames of the updated dataframe `mixture` are deleted (NULL command)
+rownames(mixture) <- NULL              # Resets the row names to sequential numbering (1-35).
 
 
 
 # Assign sample numbers
 
 mixture <- cbind(                      # we will column bind (cbind) the column 'SampleNo' to the front of 'mixture',                
-  SampleNo = seq_len(nrow(mixture)),     # 'SampleNo' will contain sequential numbers, starting from 1 up to the amount equalt ot the number of rows (nrow) of `mixture'
-  mixture                              # In other words, `Sample` will contain the numbers 1 - 35 in order
+  SampleNo = seq_len(nrow(mixture)),   # 'SampleNo' will contain sequential numbers, starting from 1 up to the amount equal to the number of rows (nrow) of `mixture'
+  mixture                              # In other words, `SampleNo` will contain the numbers 1 - 35 in order
 )
 
 print(mixture)                         # displays updated `mixture` dataframe
@@ -111,12 +111,12 @@ print(mixture)                         # displays updated `mixture` dataframe
 # VERIFICATION
 # Before continuing, verify all 35 formulations/compositions with the additional DMEM are equal to 100%
 
-percentagetotal <- rowSums(mixture[, c("HA", "ALG", "DEX", "DMEM")])  #'percentagetotal' is a new dataframe, and it is the result of the sum of each row in 'mixture'.
+percentagetotal <- rowSums(mixture[, c("HA", "ALG", "DEX", "DMEM")])  #'percentagetotal' is a new vector, and it is the result of the sum of each row in 'mixture'.
                                                                       # NOTE that we selected (using the column names) which columns are to be added up; e.g., the column
                                                                       # `SampleNo` is not included.  
-print(total)                                                          # display `total`; it should onyly include 100 for all 35 formulations
-all(total == 100)                                                     # `all()` checks to see if the stament in the brackets is TRUE or FALSE. Here we are checking to see
-                                                                      # how all the elements of `total` compare to 100. If all are eqaul to 100, `all()` will return "TRUE".
+print(percentagetotal)                                                # display `total`; it should only include 100 for all 35 formulations
+print(all(percentagetotal == 100))                                    # `all()` checks to see if the statement in the brackets is TRUE or FALSE. Here we are checking to see
+                                                                      # how all the elements of `total` compare to 100. If all are equal to 100, `all()` will return "TRUE".
 
 
 
