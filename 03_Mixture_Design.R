@@ -53,8 +53,8 @@ DEX_interior <- c(
 # Generate the eight additional interior points
 # From the above 3 vectors (each containing 2 elements) we will obtain the 8 additional interior points for our 'mixure' data:
 
-interior <- expand.grid(           # creating 'interior' from 
-  HA  = HA_interior,
+interior <- expand.grid(           # creating 'interior' from `expand.grid`, which generates every possible combination of the three included vectors 
+  HA  = HA_interior,               # 
   ALG = ALG_interior,
   DEX = DEX_interior
 )
