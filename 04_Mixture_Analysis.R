@@ -5,6 +5,8 @@
 # Based on Upton, Mylona and Zimbitas (2025)
 # DOI: 10.1007/s10853-025-11076-1
 ##################################################
+install.packages("readxl")           #needed for opening excel files
+
 
 # Import the mixture experimental design
 
