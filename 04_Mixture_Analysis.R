@@ -52,5 +52,10 @@ print(coef(ScheffeModel))                      # 'coef()' selects the 10 regress
 summary(ScheffeModel)                          # Use 'summary' to display all statistical data of the fitted model
 
 
+# Calculation of centered R²
+# NOTE: As explicitly excluded the intercept from the Scheff Model, we have obtained an uncentred R² by default. 
+# As such, we will now calculate the conventional, centred R² separately (e.g., to compare with results from Minitab)
+
+
 
 
