@@ -125,7 +125,40 @@ NullModel <- lm(Viscosity ~ 1, data = mixture)  # 'Nullmodel': result of linear 
 print(anova(NullModel, ScheffeModel))          # displays comparison of the residual sum of squares (via use of 'anova') for the models 'NullModel' and 'ScheffeModel'
 
 
-#NOTE: Predicted viscosities and residual data already exist within ScheffeModel, but as named vectors rather than rows or columns of a data frame. We will extract them to use them. 
+# NOTE: Predicted viscosities and residual data already exist within ScheffeModel, but as named vectors rather than rows or columns of a data frame. We will extract them to use them. 
+# If you want to see all the names of the named vectors, use 'names(ScheffeModel)'.
+
 PredictedViscosity <- fitted(ScheffeModel)   # Extracts the predicted viscosity values of the 'ScheffeModel' using 'fitted'
 Residuals <- residuals(ScheffeModel)         # Extracts the differences between the measured and predicted viscosities (residuals) of the 'ScheffModel' using 'residuals'
+
+
+# Visual Representation: Plot residuals against predicted viscosities
+plot(
+  PredictedViscosity,                               # plot  'PredictedViscosity' (x-axis) vs 'Residuals' (y-axis)
+  Residuals,
+  xlab = "Predicted viscosity (Pa.s)",              # put labels on the x and y axes
+  ylab = "Residuals (Pa.s)",
+  main = "Residuals vs Predicted Viscosity"         # and place a title on your plot
+)
+
+abline(h = 0, col = "red", lty = 2)                 # `abline()` adds a straight line to an existing plot:
+                                                    #  h = 0: horizontal line at zero.
+                                                    #  col = "red": red line.
+                                                    # lty = 2: line type; 2 is dashed line.
+
+
+# Assess the normality of the residuals
+qqnorm(
+  Residuals,                                 # uses quantiles data in 'Residuals' to compare with theoretical quantiles of a standard normal distribution
+  main = "Normal Q-Q Plot of Residuals",     # title of plot
+  xlab = "Theoretical Quantiles",            # x-axis label
+  ylab = "Residual Quantiles (Pa.s)"         # y-axis label
+)
+
+qqline(Residuals, col = "red", lty = 2)     # adds a reference line passing through the first and third quartiles of the plotted data
+
+
+
+
+
 
