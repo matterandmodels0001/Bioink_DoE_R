@@ -11,17 +11,12 @@ install.packages("readxl")           #needed for opening excel files
 # Load the readxl package
 library(readxl)
 
-# Import the mixture experimental design (see 03_
+# Import the mixture experimental design (see 03_Mixture_Design)
 mixture <- read.csv("mixture_design.csv")
 
-# Import the modified viscosity dataset
+# Import viscosity dataset
+# NOTE: Private dataset; add your own viscosities when using this script.  
 experimental <- read_excel("mixture_data_PRIVATE.xlsx")
 
 
-
-# Import the mixture experimental design
-
-mixture <- read.csv("mixture_design.csv")  #imports `mixture_design.csv` created in 03_Mixture_Design; Includes 35 formulations/combinations of DMEM, HA, ALG, and DEX. 
-
-print(mixture)         # displays the dataframe 'mixture'
 
