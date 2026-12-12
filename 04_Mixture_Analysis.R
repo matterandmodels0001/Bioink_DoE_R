@@ -55,7 +55,9 @@ print(coef(ScheffeModel))                      # 'coef()' selects the 10 regress
 p <- length(coef(ScheffeModel))                # 'length' will give us the number of elements in the vector 'coef(ScheffModel)'; e.g., the number of regression coefficients. 'p' is equal to this number - we will need this for later
 summary(ScheffeModel)                          # Use 'summary' to display all statistical data of the fitted model
 
-
+# NOTE: for regression models, '~ 0 +' will exclude the intercept and include everything after the '+'
+#                              '~ 1 +' will include the intercept and everything after the '+'
+# Either 1 or 0 are needed if no extra data is added with '+'
 
 #-------------------------------------------------------------
 # Calculation of centered coefficient of determinaition,  R²
@@ -103,3 +105,14 @@ R2predicted <- 1 - (PRESS / SStot)         # predicted R² is calcuated from PRE
 print(R2predicted * 100)                   # predicted R² is displayed as a percentage
 
 
+
+#----------------------------------------------------------------
+# ANOVA - Analysis of Variance
+# Performed to determine whether the fitted quadratic Scheffé model explains a statistically significant proportion of the variation in viscosity
+#----------------------------------------------------------------
+# Fit a reference model containing only the mean viscosity
+NullModel <- lm(Viscosity ~ 1, data = mixture)  # 'Nullmodel': result of linear regression fit of least squares performed on 'Viscosity' (data taken from 'mixture'); 
+                                                # NOTE: this is a intercept-only fit ('~1') 
+
+# Compare the two regression models
+print(anova(NullModel, ScheffeModel))          # displays comparison of the residual sum of squares (via use of 'anova') for the models 'NullModel' and 'ScheffeModel'
