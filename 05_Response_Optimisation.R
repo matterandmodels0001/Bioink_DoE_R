@@ -16,7 +16,7 @@ tolerance <- 0.10                                   # Define 'tolerance' (here b
 LSL <- target * (1 - tolerance)                     # Define lower specification limit (Pa.s) (to be used in "Desirability of the optimised formulation")
 USL <- target * (1 + tolerance)                     # Define upper specification limit (Pa.s) (to be used in "Desirability of the optimised formulation")
 
-# Concetration Limits: defined by the user in the beginning of the experiment
+# Concentration Limits: defined by the user in the beginning of the experiment
 llimit <- c(HA = 0.5, ALG = 0.5, DEX = 0.5)          # Define lower concentration limits (% w/v) (to be used in "Constrained Optimisation")
 ulimit <- c(HA = 2.0, ALG = 5.0, DEX = 2.0)          # Define upper concentration limits (% w/v) (to be used in "Constrained Optimisation")
 
@@ -37,7 +37,7 @@ objective <- function(x) {                        # create 'objective' as a func
   )
 
   prediction <- predict(ScheffeModel, formulation)  # 'prediction' is produced from the 'predict()' function, which uses an already fitted statistical model to predict the dependent variable for a given set of predictor values.
-                                                    # In this case, 'ScheffeModel' is used for the statistical data, and 'formulation' is the set of predictor values. 
+                                                    # In this case, 'ScheffeModel' is the fitted statistical model, and 'formulation' is the set of predictor values. 
   return((prediction - target)^2)                   # The output will be the (predicted viscosity - target viscosity)^2; the objective is to minimise this value in the Optimiser.
 }
 
@@ -51,12 +51,13 @@ objective <- function(x) {                        # create 'objective' as a func
 result <- optim(                                # 'result' comes from using `optim()` for optimisation; 
   par = c(1.25, 2.75, 1.25),                    # 'par' is a vector of the initial values of HA, ALG and DEX respectively, from which the optimiser begins its search.
   fn = objective,                               # the function ('fn') to be optimised (minimised) is the 'objective' function created above
-  method = "L-BFGS-B",                          # the method to be applied for optimisation; here it is L-BFGS-B*; use whichever method you think works best for your dataset
+  method = "L-BFGS-B",                          # the method to be applied for optimisation; here it is L-BFGS-B*; use whichever method you think works best for your dataset (as long as it supports concentration bounds).
   lower = llimit,                               # the lower limit will be our previously defined 'llimit' vector (in % w/v)
   upper = ulimit                                # the upper limit will be our previously defined 'ulimit' vector (in % w/v)        
 )                                               # *NOTE: L-BFGS-B (Limited-memory Broyden–Fletcher–Goldfarb–Shanno with bounds), is a gradient-based optimisation algorithm that accommodates lower and upper constraints on the variables.
 
-print(result)                                   # display 'result' (a list containing named components)
+cat("\nNumerical optimisation results:\n")      # print text, followed by the output below
+print(result)                                   # display 'result' (a list containing named components; needs 'print' to display)
 
 # NOTE: The 'optim()' function returns an object containing several named components, one of which is 'convergence', which we will use to see if there are any convergence problems 
 
@@ -64,10 +65,10 @@ if (result$convergence != 0) {                # if 'convergence' from 'results' 
   warning(result$message)                     # ....displays the warning message stored in result$message....
 }
 stopifnot(                                    # ..and verify that the returned solution satisfies our requirements; so, halt the programme if any of the following DO NOT apply: 
-  all(result$par >= llimit),                  #  All concentrations ('results$par') must be greater than or equal to their respective lower limits ('llimits')
-  all(result$par <= ulimit),                  #  All concentrations ('results$par') must be lesser than or equal to their respective upper limits ('llimits') (so 'result$par' need to be in between lower and upper limits)
+  all(result$par >= llimit),                  #  All concentrations ('results$par') must be greater than or equal to their respective lower limits ('llimit')
+  all(result$par <= ulimit),                  #  All concentrations ('results$par') must be lesser than or equal to their respective upper limits ('llimit') (so 'result$par' need to be in between lower and upper limits)
   sqrt(result$value) <= 1e-3                  #  The absolute difference between the predicted and target viscosities is no greater than 0.001 Pa·s. This is a single numerical value.
-                                              # REMEMBER: value is (prediction - target)^2), so the sqrt of this is the absolute value of the difference (prediction - target)  
+)                                             # REMEMBER: value is (prediction - target)^2, so the sqrt of this is the absolute value of the difference (prediction - target)  
 
 
 #--------------------------------------------
@@ -89,7 +90,7 @@ print(OptimalFormulation)                     # display the dataframe 'OptimalFo
 # Predicted viscosity of the optimised formulation
 #-----------------------------------------------------------
 
-OptimalViscosity <- predict(ScheffeModel, OptimalFormulation)     # as done above, we apply 'predict()', this time using the Scheffe Model for the statistical data, and 'OptimalFormulation' as the set of predictor values. 
+OptimalViscosity <- predict(ScheffeModel, OptimalFormulation)     # as done above, we apply 'predict()', this time using 'ScheffeModel' for the fitted statistical model, and 'OptimalFormulation' as the set of predictor values. 
 
 cat("Predicted optimal viscosity:", OptimalViscosity, "Pa.s\n")   # displays 'OptimalViscosity' which is the viscosity of the optimised formulation (and should be close or equal to the target viscosity)
 cat("Target viscosity:", target, "Pa.s\n")                        # displays the target viscosity
@@ -97,15 +98,15 @@ cat("Target viscosity:", target, "Pa.s\n")                        # displays the
 
 #-----------------------------------------------------------
 # Desirability of the optimised formulation
-# Desirability quantifies how closely the predicted response satisfies our optimisation objective, on a dimensionless scale from 0 to 1, 
-# with 0 meaning the predicted response does not satisfy the optimisation objective (it's beyond the limits set), 
-# and 1 meaning that the predicted response is the same as the target value (100% agreement)
+# Desirability quantifies how closely the predicted response satisfies our optimisation objective, on a dimensionless scale from 0 to 1. 
+# Desirability is zero at or beyond the specification limits, and is
+# 1 when the predicted response is the same as the target value (100% agreement)
 #-----------------------------------------------------------
 
 
    
 if (OptimalViscosity <= LSL || OptimalViscosity >= USL){         # || represents logical OR; so if 'OptimalViscosity' lesser or equal to Lower Specification Limit (LSL) OR greater or equal to Upper Specification Limit (USL)
-  desirability <- 0                                              # then 'desirabilty' is set to zero
+  desirability <- 0                                              # then 'desirability' is set to zero
   } else if (OptimalViscosity <= target) {                       # Otherwise, if 'OptimalViscosity' is lesser or equal to 'target' (target viscosity), 
   desirability <- (OptimalViscosity - LSL) / (target - LSL)      # 'desirability' is set as ('OptimalViscosity' - lower spec. limit) / (target viscosity - lower spec. limit)
   } else {                                                       # for any remaining possibilities....
