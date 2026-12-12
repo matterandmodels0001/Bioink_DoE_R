@@ -62,14 +62,15 @@ if (result$convergence != 0) {                # if 'convergence' from 'results' 
   warning(result$message)                     # ....place a warning in 'message' of 'result'...
 }
 stopifnot(                                    # ..and verify that the returned solution satisfies our requirements; so, halt the programme if any of the following DO NOT apply: 
-  all(result$par >= lower),                   #  the values for 'result$par' are all higher than the corresponding values in 'lower'
-  all(result$par <= upper),                   #  the values for 'result$par' are all lower than the corresponding values for 'upper' (so 'result$par' need to be in between lower and upper limits)
+  all(result$par >= llimit),                   #  the values for 'result$par' are all higher than the corresponding values in 'lower'
+  all(result$par <= ulimit),                   #  the values for 'result$par' are all lower than the corresponding values for 'upper' (so 'result$par' need to be in between lower and upper limits)
   sqrt(result$value) <= 1e-3                  #  and the square root (sqrt) of 'results$value' are all below 1e-3
 )
 
 
-
-
+#--------------------------------------------
+# Optimised Formulation
+#--------------------------------------------
 
 OptimalFormulation <- data.frame(              # Extract the optimised formulation into the dataframe 'OptimalFormulation', using:
   HA   = result$par[1],                        # 'par' from 'result'; specifically, the 1st 'par' value will go to the HA column of 'OptimalFormulation',
@@ -78,7 +79,7 @@ OptimalFormulation <- data.frame(              # Extract the optimised formulati
   DMEM = 100 - sum(result$par)                # and the difference between 100 and the sum of all the 'par' values will go to the DMEM column of 'OptimalFormulation'
 )
 
-print(OptimalFormulation)                     # display the dataframe 'OptimalFormulation', which is the optimised formulation for the target viscosity we want to achieve
+cat("Optimal Formulation:", OptimalFormulation, "% w/v") # display the dataframe 'OptimalFormulation', which is the optimised formulation for the target viscosity we want to achieve
 
 
 #-----------------------------------------------------------
@@ -87,7 +88,9 @@ print(OptimalFormulation)                     # display the dataframe 'OptimalFo
 
 OptimalViscosity <- predict(ScheffeModel, OptimalFormulation) # as done above, we apply 'predict()', this time uing the Scheffe Model for the statistical data, and 'OptimalFormulation' as the set of predictor values. 
 
-print(OptimalViscosity)                                       # display 'OptimalViscosity' which is the viscosity of the optimised formulation (and should be close or equal to the target viscosity)
+cat("Predicted optimal viscosity:", OptimalViscosity, "Pa.s\n")   # displays 'OptimalViscosity' which is the viscosity of the optimised formulation (and should be close or equal to the target viscosity)
+cat("Target viscosity:", target, "Pa.s\n")      # displays the target viscosity
+
 
 
 
