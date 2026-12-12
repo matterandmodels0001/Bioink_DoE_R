@@ -83,3 +83,23 @@ print(R2 * 100)                                                  # displays the 
 n <- nrow(mixture)                                             # calculates the number of rows in mixture (excluding column headers); it thus gives us the number of experimental observations
 R2adjusted <- 1 - (1 - R2) * (n - 1) / (n - p)                 # calculates adjusted R² from the standard equation; note that 'p' was calculated above in the ScheffModel calculations
 print(R2adjusted * 100)                                        # displays adjusted R² as a percentage
+
+
+
+#----------------------------------------------------------------
+# Calculation of predicted coefficient of determination, predicted R²
+# The predicted R² tells us how well the model can predict unseen observations, e.g., how well will it predict a result. This is especially important in our case, where we
+# will need to predict the viscosity of a formulation not yet prepared (see 05_Response_Optimisation). 
+# NOTE: A large difference between adjusted R² and predicted R² would, therefore, raise concerns about the reliability of our model for formulation optimisation.
+# predicted R² = 1 - (PRESS/SStot) where PRESS: Prediction Residual Error Sum of Squares, and SStot: total sum of squares
+#----------------------------------------------------------------
+
+PRESS <- sum(
+  (residuals(ScheffeModel) /               # 'residuals(ScheffModel)' are the residuals in the 'ScheffeModel' dataframe; 
+  (1 - hatvalues(ScheffeModel)))^2         # 'hatvalues()' returns the leverage of each experimental observation. Leverage measures how strongly an observation's predictor values influence its own fitted response.
+)                                          # Once again, '^2' here is mathematical squaring. We have [residuals / (1 - hatvalues)]^2, all of which are added together to give 'PRESS'
+
+R2predicted <- 1 - (PRESS / SStot)         # predicted R² is calcuated from PRESS and SStot
+print(R2predicted * 100)                   # predicted R² is displayed as a percentage
+
+
