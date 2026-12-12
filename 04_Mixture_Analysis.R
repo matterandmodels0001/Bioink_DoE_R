@@ -48,4 +48,9 @@ ScheffeModel <- lm(                            # 'lm()' - fitted linear regressi
   data = mixture                               # 'data = mixture' specifies the data frame from which the concentration and viscosity values are obtained
 )                                              
  
-print(coef(ScheffeModel))                      # 'coef()' selects the 10 regression coeffients calculated from all the interactions of the 4 components, and 'print' shows them.  
+print(coef(ScheffeModel))                      # 'coef()' selects the 10 regression coeffients calculated from all the interactions of the 4 components, and 'print' diplays these coefficients.  
+summary(ScheffeModel)                          # Use 'summary' to display all statistical data of the fitted model
+
+
+
+
