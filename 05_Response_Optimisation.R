@@ -54,13 +54,40 @@ result <- optim(                                # 'result' comes from using `opt
   upper = ulimit                                # the upper limit will be our previously defined 'ulimit' vector (in % w/v)        
 )                                               # *NOTE: L-BFGS-B (Limited-memory Broyden–Fletcher–Goldfarb–Shanno with bounds), is a gradient-based optimisation algorithm that accommodates lower and upper constraints on the variables.
 
-print(result)
+print(result)                                   # display the matrix 'results'
 
-# NOTE: The 'optim()' function returns an object containing several named components, one of which is 'convergence': 
-stopifnot(result$convergence == 0)  # if 'convergence' from 'result' is not 0, then the program halts; this basically verifies successful convergence
+# NOTE: The 'optim()' function returns an object containing several named components, one of which is 'convergence', which we will use to see if there are any convergence problems 
+
+if (result$convergence != 0) {                # if 'convergence' from 'results' is not 0...
+  warning(result$message)                     # ....place a warning in 'message' of 'result'...
+}
+stopifnot(                                    # ..and verify that the returned solution satisfies our requirements; so, halt the programme if any of the following DO NOT apply: 
+  all(result$par >= lower),                   #  the values for 'result$par' are all higher than the corresponding values in 'lower'
+  all(result$par <= upper),                   #  the values for 'result$par' are all lower than the corresponding values for 'upper' (so 'result$par' need to be in between lower and upper limits)
+  sqrt(result$value) <= 1e-3                  #  and the square root (sqrt) of 'results$value' are all below 1e-3
+)
 
 
 
+
+
+OptimalFormulation <- data.frame(              # Extract the optimised formulation into the dataframe 'OptimalFormulation', using:
+  HA   = result$par[1],                        # 'par' from 'result'; specifically, the 1st 'par' value will go to the HA column of 'OptimalFormulation',
+  ALG  = result$par[2],                        # the second 'par' value to column ALG, the third 'par' value to the DEX column, 
+  DEX  = result$par[3],            
+  DMEM = 100 - sum(result$par)                # and the difference between 100 and the sum of all the 'par' values will go to the DMEM column of 'OptimalFormulation'
+)
+
+print(OptimalFormulation)                     # display the dataframe 'OptimalFormulation', which is the optimised formulation for the target viscosity we want to achieve
+
+
+#-----------------------------------------------------------
+# Calculate the predicted viscosity of the optimised formulation
+#-----------------------------------------------------------
+
+OptimalViscosity <- predict(ScheffeModel, OptimalFormulation) # as done above, we apply 'predict()', this time uing the Scheffe Model for the statistical data, and 'OptimalFormulation' as the set of predictor values. 
+
+print(OptimalViscosity)                                       # display 'OptimalViscosity' which is the viscosity of the optimised formulation (and should be close or equal to the target viscosity)
 
 
 
