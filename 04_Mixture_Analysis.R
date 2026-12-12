@@ -132,7 +132,10 @@ PredictedViscosity <- fitted(ScheffeModel)   # Extracts the predicted viscosity 
 Residuals <- residuals(ScheffeModel)         # Extracts the differences between the measured and predicted viscosities (residuals) of the 'ScheffModel' using 'residuals'
 
 
+
+#-------------------------------------------------------------------
 # Visual Representation: Plot residuals against predicted viscosities
+#-------------------------------------------------------------------
 plot(
   PredictedViscosity,                               # plot  'PredictedViscosity' (x-axis) vs 'Residuals' (y-axis)
   Residuals,
@@ -159,6 +162,15 @@ qqline(Residuals, col = "red", lty = 2)     # adds a reference line passing thro
 
 
 
+
+#-----------------------------------------------------
+# Save the fitted Scheffe regression model
+#-----------------------------------------------------
+
+saveRDS(                                       #use 'saveRDS()' to save an entire R object to a file, preserving its internal structure
+  ScheffeModel,                                # we are saving 'ScheffeModel' as "ScheffeModel_PRIVATE.rds"
+  file = "ScheffeModel_PRIVATE.rds"
+)
 
 
 
