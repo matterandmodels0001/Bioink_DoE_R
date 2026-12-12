@@ -52,6 +52,7 @@ ScheffeModel <- lm(                            # 'lm()' - fitted linear regressi
 )                                              
  
 print(coef(ScheffeModel))                      # 'coef()' selects the 10 regression coeffients calculated from all the interactions of the 4 components, and 'print' diplays these coefficients.  
+p <- length(coef(ScheffeModel))                # 'length' will give us the number of elements in the vector 'coef(ScheffModel)'; e.g., the number of regression coefficients. 'p' is equal to this number - we will need this for later
 summary(ScheffeModel)                          # Use 'summary' to display all statistical data of the fitted model
 
 
@@ -75,6 +76,10 @@ print(R2 * 100)                                                  # displays the 
 # It penalises the inclusion of terms that do not sufficiently improve the model fit.
 # Basically: 
 # - R² tells us how well does the model describes the experimental data
-# - Adjusted R² tells us if the improvement in fit justify the number of coefficients being estimated
+# - Adjusted R² tells us if the improvement in fit justifies the number of coefficients being estimated
+# adjusted R² = 1 - (1 - R²)(n-1)/(n-p) where n: No of experimental observations (35 in this case), and p: total number of fitted regression coefficients (10 in this case; calculated above in the ScheffModel)
 #----------------------------------------------------------------
 
+n <- nrow(mixture)                                             # calculates the number of rows in mixture (excluding column headers); it thus gives us the number of experimental observations
+R2adjusted <- 1 - (1 - R2) * (n - 1) / (n - p)                 # calculates adjusted R² from the standard equation; note that 'p' was calculated above in the ScheffModel calculations
+print(R2adjusted * 100)                                        # displays adjusted R² as a percentage
