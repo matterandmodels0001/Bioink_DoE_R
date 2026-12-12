@@ -6,6 +6,5 @@
 # DOI: 10.1007/s10853-025-11076-1
 ##################################################
 # The objective is to use our fitted quadratic Scheffé model to identify a bioink formulation that achieves a predicted viscosity of 3.275 Pa·s.
-# Import the fitted Scheffe regression model
 
-ScheffeModel <- readRDS("ScheffeModel_PRIVATE.rds")
+ScheffeModel <- readRDS("ScheffeModel_PRIVATE.rds") # Import the fitted Scheffe regression model (see 04_Mixture_Analysis)
