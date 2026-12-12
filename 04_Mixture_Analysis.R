@@ -35,3 +35,17 @@ print(all(mixture[, components] == experimental[, components]))    # mixture[,co
 # Add the experimental viscosity measurements (Pa.s) to the reconstructed mixture design
 mixture$Viscosity <- experimental$Viscosity   # $ appends the column 'Viscosity' from 'experimental' in to 'mixture'
 print(mixture)                                # done to see if column 'Viscosity' is, indeed, now in 'mixture'
+
+
+# Fit the quadratic Scheffe mixture regression model
+# The quadratic Scheffé mixture model is a regression model specifically designed for experiments in which the independent variables are components of a mixture 
+# and their proportions must sum to a constant (in this case, HA + ALG + DEX + DMEM = 100). With this in mind, the model establishes a mathematical relationship 
+# between the composition of the bioink and its viscosity.
+
+ScheffeModel <- lm(                            # 'lm()' - fitted linear regression model using least squares
+  Viscosity ~ 0                                # 'Viscosity~' defines 'Viscosity' as the dependent variable; everything to the right of '~' are predictor terms; '0' excludes the intercept from the regression equation. This is necessary because the four component concentrations always sum to 100%.
+  + (HA + ALG + DEX + DMEM)^2,                 # '+' adds more terms; in this case we have our four components '^2': this includes all individual component terms and all possible two-component interaction terms, giving 10 regression coefficients; it is NOT to the power of 2!
+  data = mixture                               # 'data = mixture' specifies the data frame from which the concentration and viscosity values are obtained
+)                                              
+ 
+print(coef(ScheffeModel))                      # 'coef()' selects the 10 regression coeffients calculated from all the interactions of the 4 components, and 'print' shows them.  
