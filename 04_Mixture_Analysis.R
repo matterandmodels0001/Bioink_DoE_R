@@ -109,6 +109,13 @@ print(R2predicted * 100)                   # predicted R² is displayed as a per
 #----------------------------------------------------------------
 # ANOVA - Analysis of Variance
 # Performed to determine whether the fitted quadratic Scheffé model explains a statistically significant proportion of the variation in viscosity
+
+# Explaination:  
+# - 'NullModel': will be created as it predicts viscosity using only the mean experimental viscosity.
+# - 'ScheffeModel': predicts viscosity using the mixture composition and component interactions.
+# If the p-value in the resulting comparison is below 0.05, the Scheffé model provides a statistically significant improvement over the mean-only model.
+# We are, essentially, testing whether incorporating the mixture composition into our regression model significantly improves our ability to explain the observed viscosity variation.
+
 #----------------------------------------------------------------
 # Fit a reference model containing only the mean viscosity
 NullModel <- lm(Viscosity ~ 1, data = mixture)  # 'Nullmodel': result of linear regression fit of least squares performed on 'Viscosity' (data taken from 'mixture'); 
@@ -116,3 +123,9 @@ NullModel <- lm(Viscosity ~ 1, data = mixture)  # 'Nullmodel': result of linear 
 
 # Compare the two regression models
 print(anova(NullModel, ScheffeModel))          # displays comparison of the residual sum of squares (via use of 'anova') for the models 'NullModel' and 'ScheffeModel'
+
+
+#NOTE: Predicted viscosities and residual data already exist within ScheffeModel, but as named vectors rather than rows or columns of a data frame. We will extract them to use them. 
+PredictedViscosity <- fitted(ScheffeModel)   # Extracts the predicted viscosity values of the 'ScheffeModel' using 'fitted'
+Residuals <- residuals(ScheffeModel)         # Extracts the differences between the measured and predicted viscosities (residuals) of the 'ScheffModel' using 'residuals'
+
