@@ -55,6 +55,16 @@ summary(ScheffeModel)                          # Use 'summary' to display all st
 # Calculation of centered R²
 # NOTE: As explicitly excluded the intercept from the Scheff Model, we have obtained an uncentred R² by default. 
 # As such, we will now calculate the conventional, centred R² separately (e.g., to compare with results from Minitab)
+# R² = 1 - (SSres / SStot), with SSres: residual sum of squares, and SStot: total sum of squares
+
+
+
+SSres <- sum(residuals(ScheffeModel)^2)                          # takes residuals from 'SheffeModel'; NOTE: '^2' here actually performs mathematical squaring on each residual! 'sum' adds the results to give 'SSred'
+SStot <- sum((mixture$Viscosity - mean(mixture$Viscosity))^2)    # takes the mean of the column 'Viscosity' in 'mixture' and subtracts it from each value of the same column, and then squares the results for each row and sums them up to give 'SStot'
+
+R2 <- 1 - (SSres / SStot)                                        # calculates centered R² using the previously calculated values
+print(R2)                                                        # displays the centered R²
+
 
 
 
