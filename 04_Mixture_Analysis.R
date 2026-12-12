@@ -37,10 +37,13 @@ mixture$Viscosity <- experimental$Viscosity   # $ appends the column 'Viscosity'
 print(mixture)                                # done to see if column 'Viscosity' is, indeed, now in 'mixture'
 
 
+
+#----------------------------------------------------
 # Fit the quadratic Scheffe mixture regression model
 # The quadratic Scheffé mixture model is a regression model specifically designed for experiments in which the independent variables are components of a mixture 
 # and their proportions must sum to a constant (in this case, HA + ALG + DEX + DMEM = 100). With this in mind, the model establishes a mathematical relationship 
 # between the composition of the bioink and its viscosity.
+#----------------------------------------------------
 
 ScheffeModel <- lm(                            # 'lm()' - fitted linear regression model using least squares
   Viscosity ~ 0                                # 'Viscosity~' defines 'Viscosity' as the dependent variable; everything to the right of '~' are predictor terms; '0' excludes the intercept from the regression equation. This is necessary because the four component concentrations always sum to 100%.
@@ -52,20 +55,26 @@ print(coef(ScheffeModel))                      # 'coef()' selects the 10 regress
 summary(ScheffeModel)                          # Use 'summary' to display all statistical data of the fitted model
 
 
-# Calculation of centered R²
+
+#-------------------------------------------------------------
+# Calculation of centered coefficient of determinaition,  R²
 # NOTE: As explicitly excluded the intercept from the Scheff Model, we have obtained an uncentred R² by default. 
 # As such, we will now calculate the conventional, centred R² separately (e.g., to compare with results from Minitab)
 # R² = 1 - (SSres / SStot), with SSres: residual sum of squares, and SStot: total sum of squares
-
-
-
+#-------------------------------------------------------------
 SSres <- sum(residuals(ScheffeModel)^2)                          # takes residuals from 'SheffeModel'; NOTE: '^2' here actually performs mathematical squaring on each residual! 'sum' adds the results to give 'SSred'
 SStot <- sum((mixture$Viscosity - mean(mixture$Viscosity))^2)    # takes the mean of the column 'Viscosity' in 'mixture' and subtracts it from each value of the same column, and then squares the results for each row and sums them up to give 'SStot'
 
 R2 <- 1 - (SSres / SStot)                                        # calculates centered R² using the previously calculated values
-print(R2)                                                        # displays the centered R²
+print(R2 * 100)                                                  # displays the centered R² as a percentage
 
 
-
-
+#----------------------------------------------------------------
+# Calculation of adjusted coefficient of determination, adjusted R²
+# The adjusted R² accounts for the number of regression coefficients relative to the number of experimental observations. 
+# It penalises the inclusion of terms that do not sufficiently improve the model fit.
+# Basically: 
+# - R² tells us how well does the model describes the experimental data
+# - Adjusted R² tells us if the improvement in fit justify the number of coefficients being estimated
+#----------------------------------------------------------------
 
