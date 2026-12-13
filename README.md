@@ -15,7 +15,7 @@ The objective is to identify a bioink formulation that achieves a target viscosi
 
 | Part | Description | Methodology |
 |---|---|---|
-| 01 | Factorial design | Two-level full factorial design with centre point |
+| 01 | [Factorial design](./01_Factorial_Design.R) | Two-level full factorial design with centre point |
 | 02 | Factorial analysis | Regression modelling, factor effects and interactions |
 | 03 | Mixture design | Extreme vertices mixture design |
 | 04 | Mixture analysis | Quadratic Scheffé regression, ANOVA, model performance and residual diagnostics |
