@@ -1,1 +1,38 @@
-# to be filled
+##################################################
+# Bioink formulation optimisation using R
+# Part 6: Process capability analysis
+#
+# Based on Upton, Mylona and Zimbitas (2025)
+# DOI: 10.1007/s10853-025-11076-1
+##################################################
+
+# Input parameters: published values from Table 3 of Upton, Mylona and Zimbitas (2025)
+
+target <- 3.275                   # target viscosity Pa.s
+LSL <- 2.947                      # lower specification limit (10%) Pa.s
+USL <- 3.602                      # upper specification limit (10%) Pa.s
+
+MeanViscosity <- 3.249            # mean viscosity Pa.s 
+SDoverall <- 0.059                # Overall standard deviation (accounting for within-batch and between batch variability) - for use in Pp and Ppk calculations
+SDwithin <- 0.061                 # Within batch standard deviation - for use in Cp and Cpk calculations
+
+N <- 100                          # Total no. of experimental viscosity measurements
+
+
+#---------------------------------------------------
+# Overall process performance indices
+#---------------------------------------------------
+
+Pp  <- (USL - LSL) / (6 * SDoverall)                     # Overall process performance
+PPL <- (MeanViscosity - LSL) / (3 * SDoverall)           # Lower performance index
+PPU <- (USL - MeanViscosity) / (3 * SDoverall)           # Upper performance index
+Ppk <- min(PPL, PPU)                                     # Overall process performance index accounting for centring
+
+cat("\nOverall process performance:\n")                  # Print results
+cat("Pp:", Pp, "\n")
+cat("PPL:", PPL, "\n")
+cat("PPU:", PPU, "\n")
+cat("Ppk:", Ppk, "\n")
+
+
+
