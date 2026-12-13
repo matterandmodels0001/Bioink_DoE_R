@@ -16,11 +16,11 @@ The objective is to identify a bioink formulation that achieves a target viscosi
 | Part | Description | Methodology |
 |---|---|---|
 | 01 | [Factorial design](./01_Factorial_Design.R) | Two-level full factorial design with centre point |
-| 02 | Factorial analysis | Regression modelling, factor effects and interactions |
-| 03 | Mixture design | Extreme vertices mixture design |
-| 04 | Mixture analysis | Quadratic Scheffé regression, ANOVA, model performance and residual diagnostics |
-| 05 | Response optimisation | Constrained numerical optimisation using L-BFGS-B and desirability analysis |
-| 06 | Process capability analysis | Overall and within-batch capability and performance indices |
+| 02 | [Factorial analysis](./02_Factorial_Analysis.R) | Regression modelling, factor effects and interactions |
+| 03 | [Mixture design](./03_Mixture_Design.R) | Extreme vertices mixture design |
+| 04 | [Mixture analysis](04_Mixture_Analysis.R) | Quadratic Scheffé regression, ANOVA, model performance and residual diagnostics |
+| 05 | [Response optimisation](./05_Response_Optimisation.R) | Constrained numerical optimisation using L-BFGS-B and desirability analysis |
+| 06 | [Process capability analysis](./06_Process_Capability_Analysis.R) | Overall and within-batch capability and performance indices |
 
 ## Requirements
 
