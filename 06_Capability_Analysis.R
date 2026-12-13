@@ -23,7 +23,7 @@ N <- 100                          # Total no. of experimental viscosity measurem
 # Overall process performance indices
 #---------------------------------------------------
 
-Pp  <- (USL - LSL) / (6 * SDoverall)                     # Overall process performance
+Pp  <- (USL - LSL) / (6 * SDoverall)                     # Overall process performance index
 PPL <- (MeanViscosity - LSL) / (3 * SDoverall)           # Lower performance index
 PPU <- (USL - MeanViscosity) / (3 * SDoverall)           # Upper performance index
 Ppk <- min(PPL, PPU)                                     # Overall process performance index accounting for centring
@@ -33,6 +33,22 @@ cat("Pp:", Pp, "\n")
 cat("PPL:", PPL, "\n")
 cat("PPU:", PPU, "\n")
 cat("Ppk:", Ppk, "\n")
+
+
+#---------------------------------------------------
+# Within-batch process capability indices
+#---------------------------------------------------
+
+Cp  <- (USL - LSL) / (6 * SDwithin)                     # Potential capability index
+CPL <- (MeanViscosity - LSL) / (3 * SDwithin)           # Lower capability index
+CPU <- (USL - MeanViscosity) / (3 * SDwithin)           # Uper capability index
+Cpk <- min(CPL, CPU)                                    # Capability index accounting for centring
+
+cat("\nWithin-batch process capability:\n")             # Print results
+cat("Cp:", Cp, "\n")
+cat("CPL:", CPL, "\n")
+cat("CPU:", CPU, "\n")
+cat("Cpk:", Cpk, "\n")
 
 
 
