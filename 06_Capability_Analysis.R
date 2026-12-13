@@ -51,4 +51,14 @@ cat("CPU:", CPU, "\n")
 cat("Cpk:", Cpk, "\n")
 
 
+#---------------------------------------------------
+# Process capability index centred on the target
+# NOTE: This calculation assumes that SDoverall is the conventional sample standard deviation.
+#---------------------------------------------------
+
+Cpm <- min(target - LSL, USL - target) /                # Cpm is the minimun between (target viscocity - LSL) and [USL - [target viscosity / ((3*√(N-1)/N)* (SDoverall^2 + (mean viscosity - target viscosity)^2))]].      
+       (3 * sqrt(((N - 1) / N) * SDoverall^2 +
+       (MeanViscosity - target)^2))
+cat("\nProcess capability centred on the target:\n")    # Print result
+cat("Cpm:", Cpm, "\n")
 
