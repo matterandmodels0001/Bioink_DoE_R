@@ -20,7 +20,7 @@ The objective is to identify a bioink formulation that achieves a target viscosi
 | 03 | [Mixture design](./03_Mixture_Design.R) | Extreme vertices mixture design |
 | 04 | [Mixture analysis](04_Mixture_Analysis.R) | Quadratic Scheffé regression, ANOVA, model performance and residual diagnostics |
 | 05 | [Response optimisation](./05_Response_Optimisation.R) | Constrained numerical optimisation using L-BFGS-B and desirability analysis |
-| 06 | [Process capability analysis](./06_Process_Capability_Analysis.R) | Overall and within-batch capability and performance indices |
+| 06 | [Process capability analysis](./06_Capability_Analysis.R) | Overall and within-batch capability and performance indices |
 
 ## Requirements
 
