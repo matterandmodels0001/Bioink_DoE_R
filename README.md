@@ -55,3 +55,6 @@ The source code in this repository is licensed under the
 
 This licence applies to the source code only and does not
 extend to unpublished experimental datasets or fitted models.
+
+## Developed By:
+Matter and Models [(matterandmodels0001)](https://github.com/matterandmodels0001)
